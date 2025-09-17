@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Возникновение Древнеегипетского государства - Интерактивный воркбук</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', 'DejaVu Sans', sans-serif;
+            background: linear-gradient(135deg, #C0392B, #F39C12, #F1C40F);
+            color: #2C3E50;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(45deg, #8B4513, #CD853F, #DAA520);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            border: 3px solid #B8860B;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #FFF8DC;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+        
+        .header h2 {
+            font-size: 1.3em;
+            color: #F5DEB3;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tab-button {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border: 2px solid #CD853F;
+        }
+        
+        .tab-button:hover, .tab-button.active {
+            background: #A0522D;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            border-color: #DAA520;
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            border: 2px solid #CD853F;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Мемори игра */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .memory-card {
+            width: 200px;
+            height: 120px;
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+            margin: 0 auto;
+        }
+        
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .memory-card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            padding: 10px;
+            font-size: 14px;
+        }
+        
+        .card-front {
+            background: linear-gradient(45deg, #8B4513, #CD853F);
+            color: white;
+        }
+        
+        .card-back {
+            background: linear-gradient(45deg, #F1C40F, #F39C12);
+            color: #2C3E50;
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card.matched .card-back {
+            background: linear-gradient(45deg, #27AE60, #2ECC71);
+            color: white;
+        }
+        
+        /* Временная линия */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, #8B4513, #CD853F, #F1C40F);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background: #F1C40F;
+            border: 4px solid #8B4513;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .right::after {
+            left: -16px;
+        }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            background: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border: 2px solid #CD853F;
+        }
+        
+        /* Квиз */
+        .quiz-question {
+            background: #F8F9FA;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid #CD853F;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .quiz-option {
+            background: #E8F4FD;
+            padding: 15px;
+            border: 2px solid #3498DB;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover {
+            background: #D4E9FC;
+        }
+        
+        .quiz-option.correct {
+            background: #D5F4E6;
+            border-color: #27AE60;
+        }
+        
+        .quiz-option.wrong {
+            background: #FADBD8;
+            border-color: #E74C3C;
+        }
+        
+        /* Заполни пропуски */
+        .fill-blank {
+            background: #F8F9FA;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 2px solid #CD853F;
+            font-size: 16px;
+            line-height: 2;
+        }
+        
+        .blank input {
+            border: none;
+            border-bottom: 2px solid #3498DB;
+            background: transparent;
+            padding: 5px;
+            margin: 0 5px;
+            font-size: 16px;
+            color: #2C3E50;
+            min-width: 100px;
+        }
+        
+        .blank input:focus {
+            outline: none;
+            border-bottom-color: #F1C40F;
+        }
+        
+        .blank input.correct {
+            background: #D5F4E6;
+            border-bottom-color: #27AE60;
+        }
+        
+        .blank input.wrong {
+            background: #FADBD8;
+            border-bottom-color: #E74C3C;
+        }
+        
+        /* Кнопки */
+        .btn {
+            background: #3498DB;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #2980B9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #27AE60;
+        }
+        
+        .btn-success:hover {
+            background: #229954;
+        }
+        
+        .btn-warning {
+            background: #F39C12;
+        }
+        
+        .btn-warning:hover {
+            background: #E67E22;
+        }
+        
+        /* Результаты */
+        .result {
+            display: none;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .result.good {
+            background: #D5F4E6;
+            color: #27AE60;
+            border: 2px solid #27AE60;
+        }
+        
+        .result.average {
+            background: #FCF3CF;
+            color: #F39C12;
+            border: 2px solid #F39C12;
+        }
+        
+        .result.poor {
+            background: #FADBD8;
+            color: #E74C3C;
+            border: 2px solid #E74C3C;
+        }
+        
+        /* Прогресс */
+        .progress-container {
+            background: #ECF0F1;
+            border-radius: 10px;
+            padding: 3px;
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #27AE60, #2ECC71);
+            height: 20px;
+            border-radius: 7px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        /* Медиа запросы */
+        @media (max-width: 768px) {
+            .memory-game {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .memory-card {
+                width: 150px;
+                height: 100px;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::before {
+                left: 60px;
+                border: medium solid white;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent white transparent transparent;
+            }
+            
+            .left::after, .right::after {
+                left: 15px;
+            }
+            
+            .right {
+                left: 0%;
+            }
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: #F8F9FA;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 120px;
+            margin: 5px;
+            border: 2px solid #CD853F;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #8B4513;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏺 ДРЕВНИЙ ЕГИПЕТ 🏺</h1>
+            <h2>§ 5. Возникновение Древнеегипетского государства</h2>
+            <p>Интерактивный воркбук для полного изучения темы</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="memoryScore">0</div>
+                <div>Очки памяти</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="quizScore">0</div>
+                <div>Правильных ответов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="completedTasks">0</div>
+                <div>Задач выполнено</div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="overallProgress"></div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-button active" data-tab="memory">🧠 Мемори-карточки</button>
+            <button class="tab-button" data-tab="timeline">⏰ Временная линия</button>
+            <button class="tab-button" data-tab="quiz">🎯 Квиз</button>
+            <button class="tab-button" data-tab="blanks">✏️ Заполни пропуски</button>
+            <button class="tab-button" data-tab="summary">📚 Итоговое повторение</button>
+        </div>
+        
+        <!-- Мемори-карточки -->
+        <div class="tab-content active" id="memory">
+            <h2>🧠 Игра "Мемори" - Древний Египет</h2>
+            <p>Найдите пары "вопрос-ответ". Кликайте на карточки, чтобы их перевернуть!</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="memoryAttempts">0</div>
+                    <div>Попыток</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="memoryMatches">0</div>
+                    <div>Совпадений</div>
+                </div>
+            </div>
+            
+            <button class="btn btn-warning" onclick="resetMemoryGame()">🔄 Новая игра</button>
+            
+            <div class="memory-game" id="memoryGame"></div>
+        </div>
+        
+        <!-- Временная линия -->
+        <div class="tab-content" id="timeline">
+            <h2>⏰ Временная линия Древнего Египта</h2>
+            <p>Проследите развитие Древнеегипетской цивилизации во времени</p>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>За 4 тысячи лет до н.э.</h3>
+                        <p><strong>Появление номов</strong><br>
+                        В долине Нила появились первые общинные объединения - номы (области). Всего было около 40 номов.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>Конец 4-го тысячелетия до н.э.</h3>
+                        <p><strong>Два царства</strong><br>
+                        Номы объединились в два крупных государства: Верхний Египет и Нижний Египет.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>Около 3000 года до н.э.</h3>
+                        <p><strong>Объединение Египта</strong><br>
+                        Правитель Верхнего Египта Мина подчинил себе Нижний Египет и стал "Владыкой обеих земель".</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>Около 3000 года до н.э.</h3>
+                        <p><strong>Основание Мемфиса</strong><br>
+                        На границе Верхнего и Нижнего Египта фараон основал город Мемфис - столицу единого государства.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>450 год до н.э.</h3>
+                        <p><strong>Геродот в Египте</strong><br>
+                        Древнегреческий историк Геродот побывал в Древнем Египте и описал природу, обычаи и культуру страны.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>1798 год</h3>
+                        <p><strong>Научное открытие</strong><br>
+                        Поход Наполеона в Египет. Найден Розеттский камень, позволивший расшифровать египетскую письменность.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Квиз -->
+        <div class="tab-content" id="quiz">
+            <h2>🎯 Интерактивный квиз</h2>
+            <p>Проверьте свои знания о возникновении Древнеегипетского государства!</p>
+            
+            <div id="quizContainer"></div>
+            
+            <div class="result" id="quizResult"></div>
+            
+            <button class="btn btn-success" onclick="checkAllQuiz()">✅ Проверить все ответы</button>
+            <button class="btn btn-warning" onclick="resetQuiz()">🔄 Пройти заново</button>
+        </div>
+        
+        <!-- Заполни пропуски -->
+        <div class="tab-content" id="blanks">
+            <h2>✏️ Заполни пропуски</h2>
+            <p>Вставьте пропущенные слова и проверьте свои знания!</p>
+            
+            <div class="fill-blank">
+                В Древнем Египте жители называли свою страну <span class="blank"><input type="text" data-answer="Та-Кемет" placeholder="?"></span> 
+                ("Чёрная земля"), по цвету плодородной почвы долины <span class="blank"><input type="text" data-answer="Нила" placeholder="?"></span>.
+            </div>
+            
+            <div class="fill-blank">
+                Научное открытие Древнего Египта началось в ходе похода <span class="blank"><input type="text" data-answer="Наполеона" placeholder="?"></span> 
+                в <span class="blank"><input type="text" data-answer="1798" placeholder="?"></span> году.
+            </div>
+            
+            <div class="fill-blank">
+                Одной из величайших находок был <span class="blank"><input type="text" data-answer="Розеттский" placeholder="?"></span> камень, 
+                который позволил расшифровать египетскую <span class="blank"><input type="text" data-answer="письменность" placeholder="?"></span>.
+            </div>
+            
+            <div class="fill-blank">
+                Жители страны считали Нил "<span class="blank"><input type="text" data-answer="рекой, дающей жизнь" placeholder="?"></span>". 
+                Ежегодно в <span class="blank"><input type="text" data-answer="июле" placeholder="?"></span> вода начинала подниматься, 
+                а в <span class="blank"><input type="text" data-answer="ноябре" placeholder="?"></span> возвращалась в русло.
+            </div>
+            
+            <div class="fill-blank">
+                Разливы Нила были вызваны активным <span class="blank"><input type="text" data-answer="таянием снега" placeholder="?"></span> 
+                в горах <span class="blank"><input type="text" data-answer="Эфиопии" placeholder="?"></span>.
+            </div>
+            
+            <div class="fill-blank">
+                Для подъёма воды на верхние поля использовали особые приспособления — <span class="blank"><input type="text" data-answer="шадуфы" placeholder="?"></span>.
+            </div>
+            
+            <div class="fill-blank">
+                Примерно за <span class="blank"><input type="text" data-answer="4" placeholder="?"></span> тысячи лет до н.э. в долине Нила 
+                появились первые общинные объединения — <span class="blank"><input type="text" data-answer="номы" placeholder="?"></span>. 
+                Всего было около <span class="blank"><input type="text" data-answer="40" placeholder="?"></span> номов.
+            </div>
+            
+            <div class="fill-blank">
+                Около <span class="blank"><input type="text" data-answer="3000" placeholder="?"></span> года до н.э. правитель Верхнего Египта 
+                <span class="blank"><input type="text" data-answer="Мина" placeholder="?"></span> объединил всю страну и стал 
+                "<span class="blank"><input type="text" data-answer="Владыкой обеих земель" placeholder="?"></span>".
+            </div>
+            
+            <div class="fill-blank">
+                Столицей единого Египетского государства стал город <span class="blank"><input type="text" data-answer="Мемфис" placeholder="?"></span>, 
+                основанный на границе двух частей страны.
+            </div>
+            
+            <div class="fill-blank">
+                В пустыне египтяне добывали <span class="blank"><input type="text" data-answer="медь" placeholder="?"></span>, 
+                <span class="blank"><input type="text" data-answer="золото" placeholder="?"></span>, 
+                <span class="blank"><input type="text" data-answer="сердолик" placeholder="?"></span> и 
+                <span class="blank"><input type="text" data-answer="бирюзу" placeholder="?"></span>.
+            </div>
+            
+            <div class="result" id="blanksResult"></div>
+            
+            <button class="btn btn-success" onclick="checkBlanks()">✅ Проверить ответы</button>
+            <button class="btn btn-warning" onclick="resetBlanks()">🔄 Очистить поля</button>
+        </div>
+        
+        <!-- Итоговое повторение -->
+        <div class="tab-content" id="summary">
+            <h2>📚 Итоговое повторение</h2>
+            
+            <div class="fill-blank">
+                <h3>🔑 Ключевые понятия:</h3>
+                <p><strong>Цивилизация</strong> — общество, достигшее высокого уровня развития</p>
+                <p><strong>Дельта</strong> — треугольная территория в месте впадения Нила в Средиземное море</p>
+                <p><strong>Дамбы</strong> — сооружения для регулирования водных потоков</p>
+                <p><strong>Шадуф</strong> — приспособление для подъёма воды на поля</p>
+                <p><strong>Номы</strong> — первые общинные объединения в Египте (области), около 40 штук</p>
+                <p><strong>Папирус</strong> — растение, из которого делали материал для письма</p>
+                <p><strong>Оазис</strong> — цветущие места в пустыне с источниками воды</p>
+                <p><strong>Та-Кемет</strong> — "Чёрная земля", так египтяне называли свою страну</p>
+            </div>
+            
+            <div class="fill-blank">
+                <h3>📅 Важные даты:</h3>
+                <p><strong>За 4 тысячи лет до н.э.</strong> — появление номов в долине Нила</p>
+                <p><strong>Конец 4-го тысячелетия до н.э.</strong> — объединение номов в два государства</p>
+                <p><strong>Около 3000 года до н.э.</strong> — объединение Египта под властью Мины</p>
+                <p><strong>450 год до н.э.</strong> — путешествие Геродота в Египет</p>
+                <p><strong>1798 год</strong> — поход Наполеона в Египет, начало научного изучения</p>
+            </div>
+            
+            <div class="fill-blank">
+                <h3>👥 Важные личности:</h3>
+                <p><strong>Мина</strong> — правитель Верхнего Египта, объединивший страну, принял титул "Владыка обеих земель"</p>
+                <p><strong>Геродот</strong> — древнегреческий историк, описавший Египет</p>
+                <p><strong>Наполеон Бонапарт</strong> — французский полководец, чья экспедиция открыла Египет для науки</p>
+            </div>
+            
+            <div class="fill-blank">
+                <h3>🌍 География и природа:</h3>
+                <p><strong>Нил</strong> — "река, дающая жизнь", основа египетской цивилизации</p>
+                <p><strong>Разливы Нила</strong> — июль (подъем) - ноябрь (спад), вызваны таянием снега в горах Эфиопии</p>
+                <p><strong>Верхний Египет</strong> — южная часть страны (выше по течению), белая корона</p>
+                <p><strong>Нижний Египет</strong> — северная часть (в дельте Нила), красная корона</p>
+                <p><strong>Двойная корона</strong> — бело-красная корона объединённого Египта</p>
+                <p><strong>Мемфис</strong> — столица объединённого Египта на границе двух частей</p>
+                <p><strong>Растительность</strong> — финиковые пальмы, акации, виноград, папирус</p>
+            </div>
+            
+            <div class="fill-blank">
+                <h3>💎 Природные ресурсы:</h3>
+                <p><strong>Плодородный ил</strong> — создавал "чёрную землю" после разливов</p>
+                <p><strong>Полезные ископаемые</strong> — медь (орудия и оружие), золото, сердолик, бирюза</p>
+                <p><strong>Строительные материалы</strong> — камень для дворцов и храмов</p>
+                <p><strong>Оазисы</strong> — источники воды в пустыне</p>
+            </div>
+            
+            <div class="fill-blank">
+                <h3>🏛️ Достижения цивилизации:</h3>
+                <p>• Строительство дамб и каналов для орошения</p>
+                <p>• Изобретение папируса для письма</p>
+                <p>• Создание единого государства</p>
+                <p>• Развитие письменности (расшифровка через Розеттский камень)</p>
+                <p>• Строительство величественных сооружений</p>
+                <p>• Создание системы водоподъёма (шадуфы)</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Данные для мемори-игры
+        const memoryData = [
+            {q: "Как египтяне называли свою страну?", a: "Та-Кемет ('Чёрная земля')"},
+            {q: "Кто начал научное изучение Египта?", a: "Наполеон (экспедиция 1798 г.)"},
+            {q: "Что такое Розеттский камень?", a: "Находка для расшифровки письменности"},
+            {q: "Кто описал Древний Египет?", a: "Геродот (450 г. до н.э.)"},
+            {q: "Как египтяне называли Нил?", a: "'Река, дающая жизнь'"},
+            {q: "Когда разливался Нил?", a: "Июль (подъем) - ноябрь (спад)"},
+            {q: "Что вызывало разливы Нила?", a: "Таяние снега в горах Эфиопии"},
+            {q: "Что такое дельта Нила?", a: "Треугольник в устье реки"},
+            {q: "Что такое шадуф?", a: "Приспособление для подъёма воды"},
+            {q: "Сколько было номов?", a: "Около 40 областей"},
+            {q: "Какой титул принял Мина?", a: "'Владыка обеих земель'"},
+            {q: "Что символизировали короны?", a: "Белая (Верхний) + красная (Нижний)"},
+            {q: "Столица единого Египта?", a: "Мемфис"},
+            {q: "Из чего делали папирус?", a: "Из стеблей тростника"},
+            {q: "Какие растения росли у Нила?", a: "Пальмы, акации, виноград, папирус"},
+            {q: "Что добывали в пустыне?", a: "Медь, золото, сердолик, бирюзу"}
+        ];
+        
+        // Данные для квиза
+        const quizData = [
+            {
+                question: "Что означает название 'Та-Кемет', которым египтяне называли свою страну?",
+                options: ["Красная земля", "Чёрная земля", "Священная земля", "Плодородная земля"],
+                correct: 1
+            },
+            {
+                question: "В каком году Наполеон совершил поход в Египет?",
+                options: ["1798", "1800", "1805", "1792"],
+                correct: 0
+            },
+            {
+                question: "Кто из древних историков описал Египет около 450 года до н.э.?",
+                options: ["Плутарх", "Геродот", "Страбон", "Диодор"],
+                correct: 1
+            },
+            {
+                question: "Когда начинались разливы Нила и когда заканчивались?",
+                options: ["Май-август", "Июнь-сентябрь", "Июль-ноябрь", "Август-декабрь"],
+                correct: 2
+            },
+            {
+                question: "Что вызывало ежегодные разливы Нила?",
+                options: ["Дожди в Египте", "Таяние снега в горах Эфиопии", "Подземные воды", "Приливы из моря"],
+                correct: 1
+            },
+            {
+                question: "Что такое шадуф?",
+                options: ["Вид папируса", "Приспособление для подъёма воды", "Тип лодки", "Строительный материал"],
+                correct: 1
+            },
+            {
+                question: "Сколько примерно было номов в Древнем Египте?",
+                options: ["30", "40", "50", "60"],
+                correct: 1
+            },
+            {
+                question: "Какой титул принял Мина после объединения Египта?",
+                options: ["Повелитель Нила", "Владыка обеих земель", "Царь царей", "Сын солнца"],
+                correct: 1
+            },
+            {
+                question: "Какой город стал столицей объединённого Египта?",
+                options: ["Фивы", "Мемфис", "Александрия", "Гиза"],
+                correct: 1
+            },
+            {
+                question: "Что позволил расшифровать Розеттский камень?",
+                options: ["Карты Египта", "Египетскую письменность", "Календарь", "Законы фараонов"],
+                correct: 1
+            },
+            {
+                question: "Какие полезные ископаемые добывали в египетской пустыне?",
+                options: ["Железо и олово", "Медь и золото", "Серебро и платину", "Уголь и нефть"],
+                correct: 1
+            },
+            {
+                question: "В какой части Египта находился Нижний Египет?",
+                options: ["На юге", "На севере", "На западе", "На востоке"],
+                correct: 1
+            }
+        ];
+        
+        // Переменные состояния
+        let memoryScore = 0;
+        let quizScore = 0;
+        let completedTasks = 0;
+        let memoryAttempts = 0;
+        let memoryMatches = 0;
+        
+        // Переключение вкладок
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.dataset.tab;
+                
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                button.classList.add('active');
+                document.getElementById(tabName).classList.add('active');
+            });
+        });
+        
+        // Мемори-игра
+        function initMemoryGame() {
+            const gameContainer = document.getElementById('memoryGame');
+            const shuffledData = [...memoryData, ...memoryData].sort(() => Math.random() - 0.5);
+            
+            gameContainer.innerHTML = '';
+            
+            shuffledData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.value = JSON.stringify(item);
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">🏺</div>
+                        <div class="card-back">${Object.values(item)[0]}</div>
+                    </div>
+                `;
+                gameContainer.appendChild(card);
+            });
+            
+            setupMemoryCardListeners();
+        }
+        
+        let flippedCards = [];
+        let matchedPairs = 0;
+        
+        function setupMemoryCardListeners() {
+            document.querySelectorAll('.memory-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    if (flippedCards.length < 2 && !card.classList.contains('flipped') && !card.classList.contains('matched')) {
+                        card.classList.add('flipped');
+                        flippedCards.push(card);
+                        
+                        if (flippedCards.length === 2) {
+                            memoryAttempts++;
+                            document.getElementById('memoryAttempts').textContent = memoryAttempts;
+                            
+                            setTimeout(checkMemoryMatch, 1000);
+                        }
+                    }
+                });
+            });
+        }
+        
+        function checkMemoryMatch() {
+            const [card1, card2] = flippedCards;
+            const data1 = JSON.parse(card1.dataset.value);
+            const data2 = JSON.parse(card2.dataset.value);
+            
+            if (JSON.stringify(data1) === JSON.stringify(data2)) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                memoryMatches++;
+                memoryScore += 10;
+                
+                document.getElementById('memoryMatches').textContent = memoryMatches;
+                document.getElementById('memoryScore').textContent = memoryScore;
+                
+                if (memoryMatches === memoryData.length) {
+                    setTimeout(() => alert('🎉 Поздравляем! Все пары найдены!'), 500);
+                    completedTasks++;
+                    updateProgress();
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                }, 500);
+            }
+            
+            flippedCards = [];
+        }
+        
+        function resetMemoryGame() {
+            memoryAttempts = 0;
+            memoryMatches = 0;
+            matchedPairs = 0;
+            flippedCards = [];
+            document.getElementById('memoryAttempts').textContent = '0';
+            document.getElementById('memoryMatches').textContent = '0';
+            initMemoryGame();
+        }
+        
+        // Квиз
+        function initQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            
+            quizData.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.innerHTML = `
+                    <h4>Вопрос ${index + 1}</h4>
+                    <p>${question.question}</p>
+                    <div class="quiz-options">
+                        ${question.options.map((option, optIndex) => `
+                            <div class="quiz-option" data-question="${index}" data-answer="${optIndex}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+            
+            // Добавляем обработчики событий
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const questionIndex = parseInt(option.dataset.question);
+                    const answerIndex = parseInt(option.dataset.answer);
+                    
+                    // Убираем выделение с других опций этого вопроса
+                    document.querySelectorAll(`[data-question="${questionIndex}"]`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    option.classList.add('selected');
+                });
+            });
+        }
+        
+        function checkAllQuiz() {
+            let correct = 0;
+            
+            quizData.forEach((question, index) => {
+                const selectedOption = document.querySelector(`[data-question="${index}"].selected`);
+                const allOptions = document.querySelectorAll(`[data-question="${index}"]`);
+                
+                allOptions.forEach(opt => {
+                    opt.classList.remove('correct', 'wrong');
+                    if (parseInt(opt.dataset.answer) === question.correct) {
+                        opt.classList.add('correct');
+                    }
+                });
+                
+                if (selectedOption && parseInt(selectedOption.dataset.answer) === question.correct) {
+                    correct++;
+                } else if (selectedOption) {
+                    selectedOption.classList.add('wrong');
+                }
+            });
+            
+            quizScore = correct;
+            document.getElementById('quizScore').textContent = quizScore;
+            
+            const result = document.getElementById('quizResult');
+            const percentage = (correct / quizData.length) * 100;
+            
+            let resultClass = 'poor';
+            let resultText = '';
+            
+            if (percentage >= 80) {
+                resultClass = 'good';
+                resultText = `🎉 Отлично! ${correct} из ${quizData.length} (${percentage.toFixed(0)}%)`;
+                if (correct === quizData.length) {
+                    completedTasks++;
+                }
+            } else if (percentage >= 60) {
+                resultClass = 'average';
+                resultText = `👍 Хорошо! ${correct} из ${quizData.length} (${percentage.toFixed(0)}%)`;
+            } else {
+                resultClass = 'poor';
+                resultText = `📚 Нужно повторить! ${correct} из ${quizData.length} (${percentage.toFixed(0)}%)`;
+            }
+            
+            result.className = `result ${resultClass}`;
+            result.textContent = resultText;
+            result.style.display = 'block';
+            
+            updateProgress();
+        }
+        
+        function resetQuiz() {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'wrong');
+            });
+            document.getElementById('quizResult').style.display = 'none';
+        }
+        
+        // Заполни пропуски
+        function checkBlanks() {
+            const inputs = document.querySelectorAll('.blank input');
+            let correct = 0;
+            
+            inputs.forEach(input => {
+                const userAnswer = input.value.trim().toLowerCase();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+                
+                input.classList.remove('correct', 'wrong');
+                
+                if (userAnswer === correctAnswer || correctAnswer.includes(userAnswer) && userAnswer.length > 2) {
+                    input.classList.add('correct');
+                    correct++;
+                } else {
+                    input.classList.add('wrong');
+                }
+            });
+            
+            const total = inputs.length;
+            const percentage = (correct / total) * 100;
+            const result = document.getElementById('blanksResult');
+            
+            let resultClass = 'poor';
+            let resultText = '';
+            
+            if (percentage >= 80) {
+                resultClass = 'good';
+                resultText = `🎉 Отлично! ${correct} из ${total} (${percentage.toFixed(0)}%)`;
+                if (correct === total) {
+                    completedTasks++;
+                }
+            } else if (percentage >= 60) {
+                resultClass = 'average';
+                resultText = `👍 Хорошо! ${correct} из ${total} (${percentage.toFixed(0)}%)`;
+            } else {
+                resultClass = 'poor';
+                resultText = `📚 Попробуйте ещё раз! ${correct} из ${total} (${percentage.toFixed(0)}%)`;
+            }
+            
+            result.className = `result ${resultClass}`;
+            result.textContent = resultText;
+            result.style.display = 'block';
+            
+            updateProgress();
+        }
+        
+        function resetBlanks() {
+            document.querySelectorAll('.blank input').forEach(input => {
+                input.value = '';
+                input.classList.remove('correct', 'wrong');
+            });
+            document.getElementById('blanksResult').style.display = 'none';
+        }
+        
+        // Обновление общего прогресса
+        function updateProgress() {
+            document.getElementById('completedTasks').textContent = completedTasks;
+            const progress = Math.min((completedTasks * 33 + memoryScore + quizScore * 5), 100);
+            document.getElementById('overallProgress').style.width = progress + '%';
+        }
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            initMemoryGame();
+            initQuiz();
+        });
+    </script>
+</body>
+</html>
